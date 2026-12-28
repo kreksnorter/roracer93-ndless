@@ -3,11 +3,8 @@ name: Build RoRacer for Ndless
 on:
   workflow_dispatch:
   push:
-    paths:
-      - '*.c'
-      - '*.h'
-      - 'Makefile'
-      - '.github/workflows/build.yml'
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -16,6 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -44,3 +42,4 @@ jobs:
           name: RoRacer93-Ndless
           path: RoRacer93.tns
           if-no-files-found: error
+          retention-days: 30

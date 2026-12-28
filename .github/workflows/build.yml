@@ -1,0 +1,45 @@
+name: Build RoRacer for Ndless
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Test portable renderer
+        run: |
+          make host
+          ./host_test 150
+          cc -O2 -std=c99 racer.c stress_test.c -lm -o /tmp/roracer-stress
+          /tmp/roracer-stress
+
+      - name: Set up Ndless SDK
+        uses: Ziyang-Bai/setup-ndless@v1
+
+      - name: Compile and package calculator program
+        run: |
+          command -v nspire-gcc
+          command -v genzehn
+          command -v make-prg
+          make all
+          test -s RoRacer93.tns
+
+      - name: Upload TNS
+        uses: actions/upload-artifact@v4
+        with:
+          name: RoRacer93-Ndless
+          path: RoRacer93.tns
+          if-no-files-found: error
+          retention-days: 30

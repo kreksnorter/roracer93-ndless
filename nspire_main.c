@@ -4,13 +4,14 @@
 #include "racer.h"
 
 int main(void){
-    if(SDL_Init(SDL_INIT_TIMER|SDL_INIT_NOPARACHUTE)<0){
+    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_NOPARACHUTE)<0){
         show_msgbox("RoRacer '93","SDL timer could not initialize.");
         return 1;
     }
-    int main(void){
-    if(SDL_Init(SDL_INIT_VIDEO | SDL_INIT_NOPARACHUTE)<0){
-        show_msgbox("RoRacer '93","SDL video could not initialize.");
+    if(!lcd_init(SCR_320x240_565)){
+        lcd_init(SCR_TYPE_INVALID);
+        SDL_Quit();
+        show_msgbox("RoRacer '93","RGB565 screen mode unavailable.");
         return 1;
     }
     game_init();
